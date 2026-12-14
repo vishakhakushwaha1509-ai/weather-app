@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weather App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="clear">
+  <main class="app">
+    <form id="search-form" class="search" autocomplete="off">
+      <label for="city-input" class="visually-hidden">City name</label>
+      <input id="city-input" type="text" placeholder="Search a city, e.g. Meerut" required />
+      <button type="submit">Search</button>
+    </form>
+
+    <p id="status" class="status" role="status" aria-live="polite">Search a city to see its weather.</p>
+
+    <section id="weather" class="weather" hidden>
+      <div class="place">
+        <h1 id="city-name"></h1>
+        <p id="local-time"></p>
+      </div>
+
+      <div class="now">
+        <span id="icon" class="icon" aria-hidden="true"></span>
+        <div class="temp-block">
+          <span id="temp" class="temp"></span>
+          <button id="unit-toggle" class="unit" type="button" aria-label="Switch temperature unit">°C</button>
+        </div>
+      </div>
+      <p id="condition" class="condition"></p>
+
+      <dl class="details">
+        <div><dt>Humidity</dt><dd id="humidity"></dd></div>
+        <div><dt>Feels like</dt><dd id="feels"></dd></div>
+        <div><dt>Wind</dt><dd id="wind"></dd></div>
+      </dl>
+
+      <ul id="forecast" class="forecast"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

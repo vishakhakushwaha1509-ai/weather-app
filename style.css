@@ -1,0 +1,119 @@
+:root {
+  --bg-a: #f6c453;
+  --bg-b: #f08a4b;
+  --ink: #1d1a16;
+  --panel: rgba(255, 255, 255, 0.35);
+  --line: rgba(29, 26, 22, 0.18);
+}
+
+/* The whole page changes colour with the weather */
+body[data-theme="clear"]  { --bg-a: #f6c453; --bg-b: #f08a4b; --ink: #1d1a16; }
+body[data-theme="night"]  { --bg-a: #1b2a4a; --bg-b: #3a2f5b; --ink: #f2efe9; --panel: rgba(255,255,255,0.08); --line: rgba(242,239,233,0.2); }
+body[data-theme="cloudy"] { --bg-a: #b9c4cf; --bg-b: #8d9aa8; --ink: #1c242c; }
+body[data-theme="rain"]   { --bg-a: #4b6a86; --bg-b: #2f4458; --ink: #eef3f7; --panel: rgba(255,255,255,0.1); --line: rgba(238,243,247,0.22); }
+body[data-theme="storm"]  { --bg-a: #3b3452; --bg-b: #1f1b30; --ink: #f1eefb; --panel: rgba(255,255,255,0.08); --line: rgba(241,238,251,0.2); }
+body[data-theme="snow"]   { --bg-a: #e4edf5; --bg-b: #b7cadb; --ink: #1c2833; }
+body[data-theme="fog"]    { --bg-a: #d6d3cc; --bg-b: #a9a69e; --ink: #25231f; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: linear-gradient(160deg, var(--bg-a), var(--bg-b));
+  background-attachment: fixed;
+  transition: background 0.8s ease, color 0.4s ease;
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+}
+
+.app { width: 100%; max-width: 560px; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Search */
+.search { display: flex; gap: 0.5rem; }
+.search input {
+  flex: 1; min-width: 0;
+  padding: 0.85rem 1.1rem;
+  font: inherit; color: inherit;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.search input::placeholder { color: inherit; opacity: 0.6; }
+.search button {
+  padding: 0.85rem 1.4rem;
+  font: inherit; font-weight: 600;
+  color: var(--bg-b); background: var(--ink);
+  border: none; border-radius: 999px; cursor: pointer;
+}
+.search button:hover { opacity: 0.88; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.status { margin: 1.1rem 0.4rem; min-height: 1.4em; opacity: 0.85; }
+.status.error { font-weight: 600; opacity: 1; }
+
+/* Main reading */
+.weather { margin-top: 0.5rem; }
+.place h1 { font-size: 1.6rem; font-weight: 600; }
+.place p { opacity: 0.75; margin-top: 0.15rem; }
+
+.now { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+.icon { font-size: clamp(3.5rem, 14vw, 5.5rem); line-height: 1; }
+.temp-block { display: flex; align-items: flex-start; }
+.temp {
+  font-size: clamp(6rem, 26vw, 9.5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+.unit {
+  margin-top: 0.6rem;
+  font: inherit; font-size: 1.3rem; font-weight: 600;
+  color: inherit; background: none;
+  border: 1px solid var(--line); border-radius: 8px;
+  padding: 0.15rem 0.5rem; cursor: pointer;
+}
+.unit:hover { background: var(--panel); }
+
+.condition { font-size: 1.4rem; margin-top: 0.8rem; }
+
+.details {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  margin-top: 1.8rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.details div { padding: 1rem 0.2rem; }
+.details div + div { border-left: 1px solid var(--line); padding-left: 1rem; }
+.details dt { font-size: 0.9rem; opacity: 0.7; }
+.details dd { font-size: 1.4rem; font-weight: 600; margin-top: 0.2rem; }
+
+.forecast {
+  list-style: none; margin-top: 1.5rem;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem;
+}
+.forecast li {
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 0.8rem 0.3rem;
+  text-align: center;
+}
+.forecast .day { font-size: 0.9rem; opacity: 0.8; }
+.forecast .f-icon { font-size: 1.6rem; margin: 0.3rem 0; }
+.forecast .range { font-size: 0.9rem; font-weight: 600; }
+.forecast .range span { opacity: 0.6; font-weight: 400; }
+
+@media (max-width: 420px) {
+  .forecast { grid-template-columns: repeat(3, 1fr); }
+  .forecast li:nth-child(n+4) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body { transition: none; }
+}
